@@ -254,3 +254,17 @@ html.dark .swiper-pagination-bullet-active {
     display: none !important;
   }
 }
+
+/* Touch devices: tap feedback in place of hover effects */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:active,
+  button:active {
+    scale: 0.95;
+    transition: scale 0.12s ease;
+  }
+}
