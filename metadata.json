@@ -1,0 +1,6 @@
+{
+  "name": "Govt. Associate College of Commerce, Jauharabad",
+  "description": "Official digital portal for Govt. Associate College of Commerce, Jauharabad, District Khushab, Punjab, Pakistan — programs, admissions, notices, and campus information.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

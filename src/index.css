@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy: #0B1830;
+  --color-navy-deep: #071021;
+  --color-navy-soft: #112240;
+  --color-royal: #153E75;
+  --color-emerald-academic: #087F5B;
+  --color-gold: #D4AF37;
+  --color-gold-soft: #E5C96B;
+  --color-surface: #F5F7FA;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Inter", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F7FA;
+    color: #0B1830;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #071021;
+    color: #F5F7FA;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100vh;
+    background-color: #F5F7FA;
+    color: #0B1830;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.dark body {
+    background-color: #071021;
+    color: #EEF2F7;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-urdu);
+    line-height: 1.9;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    font-family: var(--font-urdu);
+    letter-spacing: 0 !important;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Custom crisp focus rings */
+  :focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Editorial utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #D4AF37;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Cinematic slow zoom for hero imagery */
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: hero-ken-burns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle button ripple */
+@keyframes ripple-expand {
+  to {
+    transform: scale(3.8);
+    opacity: 0;
+  }
+}
+
+.btn-ripple-circle {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(212, 175, 55, 0.32);
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple-expand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle gold rule shimmer for preloader & dividers */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.shimmer-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+  animation: shimmer-sweep 2.2s ease-in-out infinite;
+}
+
+/* Drop cap styling for institutional essays */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.6rem;
+  line-height: 0.82;
+  float: left;
+  margin-right: 0.75rem;
+  margin-top: 0.35rem;
+  font-weight: 600;
+  color: #D4AF37;
+}
+
+html[dir="rtl"] .editorial-dropcap::first-letter {
+  float: none;
+  font-size: inherit;
+  margin: 0;
+  color: inherit;
+}
+
+/* Elegant custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ECEFF4;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0B1830;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #153E75;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Swiper custom minimal overrides */
+.swiper-pagination-bullet {
+  background: #153E75 !important;
+  opacity: 0.35 !important;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+}
+
+.swiper-pagination-bullet-active {
+  background: #D4AF37 !important;
+  opacity: 1 !important;
+  transform: scale(1.25);
+}
+
+html.dark .swiper-pagination-bullet {
+  background: #F5F7FA !important;
+}
+
+html.dark .swiper-pagination-bullet-active {
+  background: #D4AF37 !important;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .shimmer-sweep::after {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide custom cursor on touch/coarse pointers */
+@media (pointer: coarse) {
+  .custom-cursor-layer {
+    display: none !important;
+  }
+}
